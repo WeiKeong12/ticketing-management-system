@@ -1,37 +1,53 @@
 # Ticketing System
 
-A ticketing system that allows administrators to manage ticket availability and clients to purchase tickets, with validation logic to prevent overbooking.
+A full-stack ticketing system that allows administrators to manage and publish tickets while enabling clients to purchase tickets within available quantities.
 
-The system ensures that ticket purchases never exceed the available quantity and provides clear error handling when tickets are sold out or insufficient.
+The system enforces strict validation rules to prevent overbooking and provides clear error handling when ticket quantities are insufficient or sold out.
 
 ## Features
 - Admin authentication and login
 - Admin ticket management (create, update, publish ticket quantities)
 - Client ticket purchasing
-- Real-time validation of ticket availability
+- Real-time ticket quantity validation
 - Prevents purchasing more tickets than available
-- Error handling for sold-out or insufficient ticket quantities
+- Error handling for insufficient or sold-out tickets
 
 ## Core Logic
 - If a client attempts to purchase more tickets than available, an error message is displayed
-- If tickets are sold out while a client is attempting to purchase, the system prevents the transaction
-- Ticket quantity is updated immediately upon successful purchase
+- If tickets are sold out while a client is purchasing, the system prevents the transaction
+- Ticket quantity is updated immediately after a successful purchase
 
 ## Tech Stack
-- (Add your actual stack here, for example:)
-- Node.js / Java / C++ / Python
-- Backend authentication & authorization
-- Database for ticket storage and quantity tracking
+- Node.js
+- Express
+- EJS (server-side rendering)
+- MySQL
+- HTML & CSS
 
 ## What I Learned
-- Implementing authentication and role-based access (admin vs client)
-- Designing systems that enforce data integrity
-- Handling concurrent ticket purchases safely
-- Validating business rules before committing transactions
-- Writing clear error handling and user feedback logic
+- Implementing role-based access (admin vs client)
+- Building server-side rendered applications using EJS
+- Enforcing data integrity using backend validation
+- Designing relational database schemas for ticketing systems
+- Handling edge cases such as overselling and concurrent purchases
+- Writing clean, maintainable backend and frontend code
 
-## Future Improvements
-- Payment gateway integration
-- Transaction locking for high-concurrency scenarios
-- Admin dashboard analytics
-- Email confirmation for ticket purchases
+## Build / Run
+1. Install dependencies  
+   ```bash
+   npm install
+   
+2. Configure environment variables
+Create a .env file in the root directory:
+
+DB_HOST=localhost
+DB_USER=your_username
+DB_PASSWORD=your_password
+DB_NAME=ticketing_system
+
+3. Start the application
+npm start
+
+4. Access the application
+Open your browser and visit:
+http://localhost:3000
